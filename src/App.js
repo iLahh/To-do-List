@@ -22,12 +22,13 @@ function App () {
     updatedTodoArr.push (newTodoItem);
     setTodos (updatedTodoArr);
     localStorage.setItem ('todolist', JSON.stringify (updatedTodoArr));
+    setNewTitle('');
+    setNewDescription('');
   };
 
   const handleDeleteTodo = index => {
     let reducedTodo = [...allTodos];
     reducedTodo.splice (index, 1);
-
     localStorage.setItem ('todolist', JSON.stringify (reducedTodo));
     setTodos (reducedTodo);
   };
@@ -52,10 +53,7 @@ function App () {
     updatedCompletedArr.push (filteredItem);
     setCompletedTodos (updatedCompletedArr);
     handleDeleteTodo (index);
-    localStorage.setItem (
-      'completedTodos',
-      JSON.stringify (updatedCompletedArr)
-    );
+    localStorage.setItem ('completedTodos',JSON.stringify (updatedCompletedArr));
   };
 
   const handleDeleteCompletedTodo = index => {
@@ -102,6 +100,7 @@ function App () {
   const handleUpdateToDo = ()=>{
       let newToDo = [...allTodos];
       newToDo[currentEdit] = currentEditedItem;
+      localStorage.setItem('todolist', JSON.stringify(newToDo));
       setTodos(newToDo);
       setCurrentEdit("");
   }
